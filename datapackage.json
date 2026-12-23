@@ -1,0 +1,853 @@
+{
+  "name": "brazil-soy",
+  "title": "Brazil Soybean Production by State",
+  "description": "Brazil planted 48 million hectares of soy in 2025, almost the size of Spain and four times as much as in 1990. Planted area, harvest and yield for the country and each state, every year.",
+  "keywords": [
+    "brazil soybean production",
+    "brazil soybean production by state",
+    "soybean area brazil",
+    "soja brasil",
+    "soybean yield",
+    "mato grosso soy",
+    "área plantada soja",
+    "brazil agriculture",
+    "ibge pam"
+  ],
+  "licenses": [
+    {
+      "name": "Brazil Decree 8.777/2016",
+      "title": "Brazilian federal open data (free use), Decree 8.777/2016",
+      "path": "https://www2.camara.leg.br/legin/fed/decret/2016/decreto-8777-11-maio-2016-783082-normaatualizada-pe.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "IBGE, Produção Agrícola Municipal, table 1612",
+      "path": "https://sidra.ibge.gov.br/tabela/1612"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 700,
+    "gate": {
+      "minRows": 52,
+      "key": [
+        "year"
+      ],
+      "dateField": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/states.csv": {
+          "minRows": 1384,
+          "key": [
+            "state",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/crops.csv": {
+          "minRows": 312,
+          "key": [
+            "crop",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/states-summary.csv": {
+          "minRows": 27,
+          "key": [
+            "state"
+          ],
+          "dateField": "latest_year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/brazil.csv",
+      "name": "brazil",
+      "title": "Soy in Brazil, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of the harvest. A crop planted late in 2024 and gathered in 2025 counts in 2025.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "planted_ha",
+            "type": "integer",
+            "description": "Area planted for harvest in this year, hectares. Blank before 1988, when IBGE began to publish it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "harvested_ha",
+            "type": "integer",
+            "description": "Area actually harvested, hectares. Planted area minus this is the area lost.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "production_t",
+            "type": "integer",
+            "description": "Amount harvested, tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "yield_t_per_ha",
+            "type": "number",
+            "description": "Tonnes per hectare harvested (IBGE's kilograms divided by 1,000). Blank where nothing was harvested.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the newest year, which IBGE may still revise.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/states.csv",
+      "name": "states",
+      "title": "Soy in each state, one row per state and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "state",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "state",
+            "type": "string",
+            "description": "One of Brazil's 26 states or the Federal District (Distrito Federal).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "IBGE's two-digit code for the state.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "IBGE region the state belongs to.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "North",
+                "Northeast",
+                "Southeast",
+                "South",
+                "Centre-West"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of the harvest. A crop planted late in 2024 and gathered in 2025 counts in 2025.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "planted_ha",
+            "type": "integer",
+            "description": "Area planted for harvest in this year, hectares. Blank before 1988, when IBGE began to publish it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "harvested_ha",
+            "type": "integer",
+            "description": "Area actually harvested, hectares. Planted area minus this is the area lost.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "production_t",
+            "type": "integer",
+            "description": "Amount harvested, tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "yield_t_per_ha",
+            "type": "number",
+            "description": "Tonnes per hectare harvested (IBGE's kilograms divided by 1,000). Blank where nothing was harvested.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the newest year, which IBGE may still revise.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/states-summary.csv",
+      "name": "states-summary",
+      "title": "Soy planted in each state, 1990 and the newest year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "state"
+        ],
+        "fields": [
+          {
+            "name": "state",
+            "type": "string",
+            "description": "One of Brazil's 26 states or the Federal District, largest soy area first.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "IBGE region the state belongs to.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "North",
+                "Northeast",
+                "Southeast",
+                "South",
+                "Centre-West"
+              ]
+            }
+          },
+          {
+            "name": "planted_1990_ha",
+            "type": "integer",
+            "description": "Soy planted in 1990, hectares. 0 means none.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "latest_year",
+            "type": "year",
+            "description": "The newest year in the data.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "planted_latest_ha",
+            "type": "integer",
+            "description": "Soy planted in the newest year, hectares.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "change_ha",
+            "type": "integer",
+            "description": "Newest year minus 1990, hectares."
+          },
+          {
+            "name": "share_1990_percent",
+            "type": "number",
+            "description": "Share of Brazil's soy area in 1990, percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "share_latest_percent",
+            "type": "number",
+            "description": "Share of Brazil's soy area in the newest year, percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/crops.csv",
+      "name": "crops",
+      "title": "Soy and five other crops in Brazil, one row per crop and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "crop",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "crop",
+            "type": "string",
+            "description": "Soy, Maize (grain), Sugar cane, Rice, Beans or Cotton.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Soy",
+                "Maize",
+                "Sugar cane",
+                "Rice",
+                "Beans",
+                "Cotton"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year of the harvest. A crop planted late in 2024 and gathered in 2025 counts in 2025.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "planted_ha",
+            "type": "integer",
+            "description": "Area planted for harvest in this year, hectares. Blank before 1988, when IBGE began to publish it. For sugar cane, the area meant to be cut that year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "harvested_ha",
+            "type": "integer",
+            "description": "Area actually harvested, hectares. Planted area minus this is the area lost.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "production_t",
+            "type": "integer",
+            "description": "Amount harvested, tonnes. Rice is weighed in the husk and cotton with its seeds.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "yield_t_per_ha",
+            "type": "number",
+            "description": "Tonnes per hectare harvested (IBGE's kilograms divided by 1,000). Blank where nothing was harvested.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "preliminary",
+            "type": "boolean",
+            "description": "True for the newest year, which IBGE may still revise.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "soy-planted",
+      "title": "Brazil plants 48 million hectares of soy, four times as much as in 1990 and almost the size of Spain",
+      "description": "Hectares of soy planted in Brazil each year. The area went from 12 million in 1990 to 48 million in 2025 and has grown every year since 2007. The grey line is the whole of Spain, 51 million hectares, for scale. IBGE has published planted area since 1988.",
+      "resources": [
+        "brazil"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.planted_ha) / 1000000",
+            "as": "v"
+          },
+          {
+            "filter": "datum.yr >= 1988 && datum.v > 0"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false,
+              "domainMin": 1988
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Million hectares planted",
+            "axis": {
+              "tickCount": 6
+            },
+            "scale": {
+              "zero": true,
+              "domain": [
+                0,
+                55
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#111827",
+              "opacity": 0.1
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Million hectares",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1988"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#8b929d",
+              "strokeDash": [
+                5,
+                4
+              ],
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "value": 0
+              },
+              "x2": {
+                "value": "width"
+              },
+              "y": {
+                "datum": 50.6
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1988"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "dy": -9,
+              "fontSize": 13,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "datum": 50.6
+              },
+              "text": {
+                "value": "Size of Spain"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "window": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "lastyr"
+                  }
+                ],
+                "frame": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "filter": "datum.yr === datum.lastyr"
+              },
+              {
+                "calculate": "format(datum.v, '.0f') + ' million'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -14,
+              "dy": -8,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "soy-by-state",
+      "title": "Mato Grosso went from 1.6 to 13 million hectares of soy, more than all Brazil planted in 1990",
+      "description": "Soy planted in 1990 (grey) and in 2025 (black), in the 14 states that plant the most. In 1990 the southern state of Rio Grande do Sul led. Mato Grosso, in the centre-west, now plants nearly twice as much. Pará, an Amazon state, had no soy in 1990 and has 1.3 million hectares now.",
+      "resources": [
+        "states-summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 26
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.planted_latest_ha) / 1000000",
+            "as": "now"
+          },
+          {
+            "calculate": "toNumber(datum.planted_1990_ha) / 1000000",
+            "as": "then"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "now",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 14"
+          },
+          {
+            "calculate": "format(datum.now, '.1f')",
+            "as": "lab"
+          },
+          {
+            "calculate": "isDate(datum.latest_year) ? utcyear(datum.latest_year) : toNumber(datum.latest_year)",
+            "as": "ly"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "state",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "now",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 12,
+              "labelLimit": 170
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#b6bcc6",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "then"
+              },
+              "x2": {
+                "field": "now"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "circle",
+              "size": 90,
+              "color": "#8b929d",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "then"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "then",
+                  "title": "1990, million hectares",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "circle",
+              "size": 130,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "now"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "ly",
+                  "title": "Newest year",
+                  "format": "d"
+                },
+                {
+                  "field": "now",
+                  "title": "Newest, million hectares",
+                  "format": ".2f"
+                },
+                {
+                  "field": "then",
+                  "title": "1990, million hectares",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 10,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "now"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.rank === 1"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -28,
+              "fontSize": 12,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "then"
+              },
+              "text": {
+                "value": "1990"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.rank === 1"
+              },
+              {
+                "calculate": "'' + datum.ly",
+                "as": "lyt"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -28,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "type": "quantitative",
+                "title": "Million hectares of soy planted",
+                "axis": {
+                  "tickCount": 7,
+                  "grid": true
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    14
+                  ]
+                },
+                "field": "now"
+              },
+              "text": {
+                "field": "lyt"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

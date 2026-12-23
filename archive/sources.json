@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "soy.json",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1612/periodos/all/variaveis/109%7C216%7C214%7C112?localidades=N1[all]%7CN2[all]%7CN3[all]&classificacao=81[2713]",
+      "bytes": 111376,
+      "sha256": "53137023c6182306ab93611798b09c019d7d0ba278442399b685a00665c0207b"
+    },
+    {
+      "name": "crops.json",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1612/periodos/all/variaveis/109%7C216%7C214%7C112?localidades=N1[all]&classificacao=81[2713,2711,2696,2692,2702,2689]",
+      "bytes": 25922,
+      "sha256": "4cbeb213264cf55582bbf3354b285b9dab8d99668e8949a9d9805793724e3e93"
+    },
+    {
+      "name": "table.json",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/1612/metadados",
+      "bytes": 4213,
+      "sha256": "19755ad7514b697fce888bc0331ba222181c5d421c0918635a86545abcc8b73c"
+    }
+  ]
+}
