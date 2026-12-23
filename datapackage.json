@@ -15,6 +15,11 @@
   ],
   "licenses": [
     {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "DataHub's compilation and documentation only; IBGE's figures remain under Brazil's open data rules"
+    },
+    {
       "name": "Brazil Decree 8.777/2016",
       "title": "Brazilian federal open data (free use), Decree 8.777/2016",
       "path": "https://www2.camara.leg.br/legin/fed/decret/2016/decreto-8777-11-maio-2016-783082-normaatualizada-pe.html"
