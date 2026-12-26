@@ -6,7 +6,7 @@ Updated annually, after IBGE's release in September (see Upkeep).
 
 - **One state now plants more soy than the whole country did in 1990.** Mato Grosso had 1.6 million hectares then and has nearly 13 million now, more than a quarter of Brazil's total.
 - **Soy moved from the south to the centre-west and north.** Southern Brazil had more than half of the soy area in 1990 and has 28% now. The centre-west has 47%, and the north and northeast went from under 4% to 17%. Pará, an Amazon state, planted none in 1990 and 1.3 million hectares in 2025.
-- **The harvest grew eightfold,** from 20 million tonnes in 1990 to a record 165 million in 2025. The area went up four times and the yield doubled, to 3.5 tonnes a hectare.
+- **The harvest grew eightfold,** from 20 million tonnes in 1990 to 165 million in 2025, a record. The 2026 harvest looks bigger still: in November 2026 Brazil's statistics office put it at about 175 million. The area went up four times and the yield doubled, to 3.5 tonnes a hectare.
 - **The far south is a gamble.** Rio Grande do Sul has the second-largest soy area, but its yield went from 3.3 tonnes a hectare in 2021 to 1.5 in 2022. In 2025 it got 2.0, about half of Mato Grosso's 3.9, and came fourth by harvest.
 - **Rice and beans have shrunk.** Since 1990 the rice area has gone from 4.2 to 1.8 million hectares, and beans from 5.3 to 2.7 million.
 
